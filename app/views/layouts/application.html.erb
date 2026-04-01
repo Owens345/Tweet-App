@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tweet App</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1><%= link_to "Tweet App", root_path %></h1>
+        <%= link_to "New Tweet", new_post_path %>
+      </nav>
+    </header>
+
+    <main>
+      <%= flash[:notice] && content_tag(:p, flash[:notice], class: "notice") %>
+      <%= flash[:alert]  && content_tag(:p, flash[:alert],  class: "alert") %>
+      <%= yield %>
+    </main>
+
+    <footer>
+      <p>Tweet App &copy; <%= Date.current.year %></p>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const ta = document.querySelector("textarea#post_content");
+        if (!ta) return;
+        const counter = document.createElement("small");
+        ta.insertAdjacentElement("afterend", counter);
+        const update = () => {
+          const remaining = 140 - ta.value.length;
+          counter.textContent = `${remaining} characters remaining`;
+          counter.style.color = remaining < 20 ? "red" : "inherit";
+        };
+        ta.addEventListener("input", update);
+        update();
+      });
+    </script>
+  </body>
+</html>
